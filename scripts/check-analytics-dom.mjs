@@ -1,0 +1,11 @@
+import { chromium } from "playwright";
+const b = await chromium.launch();
+const p = await b.newPage();
+await p.goto("https://wortholic.com/", { waitUntil: "networkidle" });
+await p.waitForTimeout(4000);
+const scripts = await p.$$eval("script[src]", els => els.map(e => e.getAttribute("src")));
+console.log("script src tags on page:");
+scripts.forEach(s => console.log("  ", s));
+const insights = scripts.filter(s => /vercel|insight|gtag|googletag/i.test(s));
+console.log("\nanalytics-related:", insights.length ? insights : "NONE FOUND");
+await b.close();

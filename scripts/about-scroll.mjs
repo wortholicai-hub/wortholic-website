@@ -1,0 +1,13 @@
+import { chromium } from "playwright";
+import fs from "node:fs";
+fs.mkdirSync("tmp-shots", { recursive: true });
+const b = await chromium.launch();
+const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+await p.goto("http://localhost:3000/about", { waitUntil: "networkidle" });
+await p.waitForTimeout(2000);
+await p.evaluate(() => window.scrollTo(0, 900));
+await p.waitForTimeout(1200);
+await p.screenshot({ path: "tmp-shots/about-2.png" });
+const h1 = await p.$$eval("h1", e => e.map(x => x.textContent.trim()));
+console.log("h1s:", h1);
+await b.close();
