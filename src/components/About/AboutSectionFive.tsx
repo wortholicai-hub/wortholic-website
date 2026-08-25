@@ -172,9 +172,9 @@ const AboutSectionFive: React.FC = () => {
 
   return (
     <div className="bg-gray-100 px-4 py-6 font-sans dark:bg-black">
-      <h1 className="mb-3 text-2xl lg:text-5xl leading-tight font-bold text-gray-900 sm:text-4xl md:text-5xl xl:mb-5 dark:text-white text-center">
+      <h2 className="mb-3 text-2xl lg:text-5xl leading-tight font-bold text-gray-900 sm:text-4xl md:text-5xl xl:mb-5 dark:text-white text-center">
         What People Are Saying
-      </h1>
+      </h2>
 
       {/* Review Section */}
       <section className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">

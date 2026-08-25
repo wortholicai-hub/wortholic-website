@@ -18,6 +18,11 @@ const staticRoutes = [
   "/project-based",
   "/refund-policy",
   "/contact",
+  // Section hubs — the parent of every programmatic page
+  "/services",
+  "/industries",
+  "/tools",
+  "/use-cases",
   "/support-help",
   "/terms",
   "/terms-of-use",

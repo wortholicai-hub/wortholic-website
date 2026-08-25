@@ -10,10 +10,9 @@ const TermsOfUsePage = () => {
   return (
     <>
       <Breadcrumb pageName="Terms of Use" description="Website usage terms and guidelines" />
-      <div className="bg-white px-4 py-16 dark:bg-black">
-        <div className="mx-auto max-w-4xl">
-          <div className="prose prose-lg max-w-none dark:prose-invert">
-            <h1 className="mb-8 text-3xl font-bold text-black md:text-4xl dark:text-white">Terms of Use</h1>
+      <div className="bg-white py-14 dark:bg-black">
+        <div className="mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8">
+          <div className="prose prose-lg max-w-3xl dark:prose-invert">
 
             <section className="mb-8">
               <h2 className="mb-4 text-xl font-semibold text-black dark:text-white">Website Usage</h2>

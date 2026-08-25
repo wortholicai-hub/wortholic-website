@@ -12,12 +12,12 @@ export const metadata: Metadata = {
 export default function ProjectBased() {
   return (
     <>
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#0E9F9F] to-[#086363] py-20 md:py-24">
+      <section className="relative overflow-hidden bg-[#f7faf9] border-b border-[#e2eceb] py-20 md:py-24">
         <div className="mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-white mb-6">
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-[#101828] mb-6">
             Project-Based Software Development
           </h1>
-          <p className="text-xl text-[#b9d8d4] max-w-3xl mx-auto leading-relaxed">
+          <p className="text-xl text-[#5b6b6b] max-w-3xl mx-auto leading-relaxed">
             From concept to launch. We deliver custom software projects on time and on budget with a clearly defined scope of work.
           </p>
         </div>
@@ -45,39 +45,39 @@ export default function ProjectBased() {
               </p>
               <ul className="space-y-4 text-slate-700">
                 <li className="flex items-start gap-3">
-                  <div className="mt-1 text-[#0E9F9F]"><svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+                  <div className="mt-1 text-[#2b857a]"><svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
                   <span><strong>Fixed Deliverables:</strong> You know exactly what features you are getting before we write a single line of code.</span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <div className="mt-1 text-[#0E9F9F]"><svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+                  <div className="mt-1 text-[#2b857a]"><svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
                   <span><strong>Clear Timelines:</strong> We operate on strict agile sprints, ensuring predictable launch dates.</span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <div className="mt-1 text-[#0E9F9F]"><svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+                  <div className="mt-1 text-[#2b857a]"><svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
                   <span><strong>Full Lifecycle:</strong> We handle UI/UX design, architecture, frontend/backend development, and DevOps deployment.</span>
                 </li>
               </ul>
             </div>
             <div className="rounded-[2rem] border border-[#d8ecec] bg-[linear-gradient(135deg,#f5fbfb_0%,#ffffff_55%,#eef8f8_100%)] p-8 shadow-[0_24px_80px_rgba(8,42,42,0.08)]">
-              <h3 className="text-xl font-bold text-[#0E9F9F] mb-4">The Delivery Process</h3>
-              <div className="space-y-3 relative before:absolute before:inset-y-2 before:left-3 before:w-0.5 before:bg-[#0E9F9F]/20">
+              <h3 className="text-xl font-bold text-[#2b857a] mb-4">The Delivery Process</h3>
+              <div className="space-y-3 relative before:absolute before:inset-y-2 before:left-3 before:w-0.5 before:bg-[#2b857a]/20">
                 <div className="relative pl-8">
-                  <div className="absolute left-2 top-2 w-2.5 h-2.5 rounded-full bg-[#0E9F9F]"></div>
+                  <div className="absolute left-2 top-2 w-2.5 h-2.5 rounded-full bg-[#2b857a]"></div>
                   <h4 className="font-bold text-slate-800">1. Discovery & Scoping</h4>
                   <p className="text-sm text-slate-600">Defining requirements and architecture.</p>
                 </div>
                 <div className="relative pl-8">
-                  <div className="absolute left-2 top-2 w-2.5 h-2.5 rounded-full bg-[#0E9F9F]"></div>
+                  <div className="absolute left-2 top-2 w-2.5 h-2.5 rounded-full bg-[#2b857a]"></div>
                   <h4 className="font-bold text-slate-800">2. UI/UX Prototyping</h4>
                   <p className="text-sm text-slate-600">Visualizing the product before coding.</p>
                 </div>
                 <div className="relative pl-8">
-                  <div className="absolute left-2 top-2 w-2.5 h-2.5 rounded-full bg-[#0E9F9F]"></div>
+                  <div className="absolute left-2 top-2 w-2.5 h-2.5 rounded-full bg-[#2b857a]"></div>
                   <h4 className="font-bold text-slate-800">3. Sprint Development</h4>
                   <p className="text-sm text-slate-600">Bi-weekly code deliveries and reviews.</p>
                 </div>
                 <div className="relative pl-8">
-                  <div className="absolute left-2 top-2 w-2.5 h-2.5 rounded-full bg-[#0E9F9F]"></div>
+                  <div className="absolute left-2 top-2 w-2.5 h-2.5 rounded-full bg-[#2b857a]"></div>
                   <h4 className="font-bold text-slate-800">4. QA & Launch</h4>
                   <p className="text-sm text-slate-600">Rigorous testing and production deployment.</p>
                 </div>

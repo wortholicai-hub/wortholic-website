@@ -10,35 +10,116 @@ interface Props {
   pageData: PageIntelligenceObject;
 }
 
+// Maps a page family to its real route segment. Doing this with a lookup
+// rather than string concatenation avoids the "/servicess/" and "/industrys/"
+// URLs the previous pluralisation produced.
+const BASE_PATHS: Record<string, string> = {
+  core: "/services",
+  industry: "/industries",
+  tool: "/tools",
+  "use-case": "/use-cases",
+  location: "/locations",
+};
+
+const SECTION_LABELS: Record<string, string> = {
+  core: "Services",
+  industry: "Industries",
+  tool: "Tools & Integrations",
+  "use-case": "Use Cases",
+  location: "Locations",
+};
+
 export default function ProgrammaticPageTemplate({ pageData }: Props) {
-  // Generate appropriate schemas
-  const schemas = pageData.schema_type.map((type) => {
-    switch (type) {
-      case "WebPage":
-        return {
-          "@context": "https://schema.org",
-          "@type": "WebPage",
-          "name": pageData.meta_title,
-          "description": pageData.meta_description,
-          "url": absoluteUrl(`/${pageData.page_family === 'core' ? 'services' : pageData.page_family}s/${pageData.slug}`)
-        };
-      case "FAQPage":
-        return {
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          "mainEntity": pageData.faqs.map(faq => ({
-            "@type": "Question",
-            "name": faq.question,
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": faq.answer
-            }
-          }))
-        };
-      default:
-        return null;
-    }
-  }).filter(Boolean);
+  const basePath = BASE_PATHS[pageData.page_family] ?? "";
+  const pageUrl = absoluteUrl(`${basePath}/${pageData.slug}`);
+
+  const schemas: Record<string, unknown>[] = pageData.schema_type
+    .map((type) => {
+      switch (type) {
+        case "WebPage":
+          return {
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            name: pageData.meta_title,
+            description: pageData.meta_description,
+            url: pageUrl,
+            isPartOf: { "@id": absoluteUrl("/#website") },
+            about: { "@id": absoluteUrl("/#organization") },
+            inLanguage: "en",
+          };
+        case "FAQPage":
+          return {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: pageData.faqs.map((faq) => ({
+              "@type": "Question",
+              name: faq.question,
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: faq.answer,
+              },
+            })),
+          };
+        default:
+          return null;
+      }
+    })
+    .filter(Boolean) as Record<string, unknown>[];
+
+  // Emit FAQPage whenever the page actually has FAQs, rather than only when
+  // schema_type happens to declare it. Several pages carry FAQ content but
+  // omit the declaration, which silently lost the markup answer engines and
+  // rich results rely on most.
+  if (
+    pageData.faqs.length > 0 &&
+    !schemas.some((s) => s["@type"] === "FAQPage")
+  ) {
+    schemas.push({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: pageData.faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: faq.answer,
+        },
+      })),
+    });
+  }
+
+  // Service schema: the single strongest signal for "who does X" queries,
+  // which is exactly what answer engines are resolving.
+  schemas.push({
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: pageData.h1,
+    description: pageData.short_value_proposition || pageData.meta_description,
+    serviceType: pageData.target_keyword,
+    url: pageUrl,
+    provider: { "@id": absoluteUrl("/#organization") },
+    areaServed: ["United States", "United Kingdom", "Canada", "Australia"].map(
+      (name) => ({ "@type": "Country", name }),
+    ),
+    ...(pageData.relevant_tools?.length
+      ? { serviceOutput: pageData.relevant_tools.join(", ") }
+      : {}),
+  });
+
+  schemas.push({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: SECTION_LABELS[pageData.page_family] ?? "Solutions",
+        item: absoluteUrl(basePath || "/"),
+      },
+      { "@type": "ListItem", position: 3, name: pageData.h1, item: pageUrl },
+    ],
+  });
 
   return (
     <>
@@ -47,23 +128,23 @@ export default function ProgrammaticPageTemplate({ pageData }: Props) {
       ))}
       
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#0E9F9F] to-[#086363] py-20 md:py-32 lg:py-40">
-        <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.05)_0%,rgba(0,0,0,0)_34%,rgba(0,0,0,0.2)_100%)]" />
+      <section className="relative overflow-hidden bg-[#f7faf9] border-b border-[#e2eceb] py-20 md:py-28 lg:py-32">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(43,133,122,0.06)_0%,rgba(255,255,255,0)_45%,rgba(43,133,122,0.05)_100%)]" />
         <div className="mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#eefdfa] mb-4">
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#2b857a] mb-4">
               {pageData.intent_summary}
             </p>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-white mb-6">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-[#101828] mb-6">
               {pageData.h1}
             </h1>
-            <p className="text-lg text-[#b9d8d4] mb-8 leading-relaxed">
+            <p className="text-lg text-[#5b6b6b] mb-8 leading-relaxed">
               {pageData.short_value_proposition}
             </p>
             <div className="flex flex-wrap gap-4">
               <Link
                 href="#contact"
-                className="rounded-xl bg-white px-8 py-4 font-semibold text-[#0E9F9F] shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-gray-50"
+                className="rounded-xl bg-[#2b857a] px-8 py-4 font-semibold text-white shadow-[0_10px_28px_rgba(43,133,122,0.24)] transition-all duration-300 hover:-translate-y-1 hover:bg-[#236b62]"
               >
                 {pageData.cta_angle.button_text}
               </Link>
@@ -77,7 +158,7 @@ export default function ProgrammaticPageTemplate({ pageData }: Props) {
         <div className="mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8">
           <div className="bg-gray-50 rounded-2xl p-8 border border-gray-200">
             <h2 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
-              <FiCheckCircle className="text-[#0E9F9F]" /> TL;DR: Executive Summary
+              <FiCheckCircle className="text-[#2b857a]" /> TL;DR: Executive Summary
             </h2>
             <ul className="space-y-3">
               <li className="flex gap-3 text-slate-700">
@@ -120,8 +201,8 @@ export default function ProgrammaticPageTemplate({ pageData }: Props) {
               <p className="text-base leading-relaxed text-slate-600 mb-6">
                 {pageData.service_solution}
               </p>
-              <div className="bg-[#0E9F9F]/5 p-6 rounded-2xl border border-[#0E9F9F]/10">
-                <p className="text-sm font-semibold text-[#0E9F9F] uppercase tracking-wider mb-2">Technical Approach</p>
+              <div className="bg-[#2b857a]/5 p-6 rounded-2xl border border-[#2b857a]/10">
+                <p className="text-sm font-semibold text-[#2b857a] uppercase tracking-wider mb-2">Technical Approach</p>
                 <p className="text-slate-800">{pageData.technical_solution}</p>
               </div>
             </div>
@@ -141,7 +222,7 @@ export default function ProgrammaticPageTemplate({ pageData }: Props) {
               <p className="text-slate-600 leading-relaxed">{pageData.workflow_before}</p>
             </div>
             <div className="rounded-[2rem] border border-[#d8ecec] bg-[linear-gradient(135deg,#f5fbfb_0%,#ffffff_55%,#eef8f8_100%)] p-8 shadow-sm">
-              <h3 className="text-xl font-bold text-[#0E9F9F] mb-4">After Wortholic</h3>
+              <h3 className="text-xl font-bold text-[#2b857a] mb-4">After Wortholic</h3>
               <p className="text-slate-800 leading-relaxed">{pageData.workflow_after}</p>
             </div>
           </div>
@@ -154,21 +235,21 @@ export default function ProgrammaticPageTemplate({ pageData }: Props) {
           <div className="grid md:grid-cols-3 gap-8 text-center">
             <div className="flex flex-col items-center">
               <div className="h-16 w-16 rounded-full bg-slate-800 flex items-center justify-center mb-4">
-                <FiLock className="text-[#0E9F9F] text-2xl" />
+                <FiLock className="text-[#2b857a] text-2xl" />
               </div>
               <h3 className="text-lg font-bold mb-2">Data Privacy (GDPR/CCPA)</h3>
               <p className="text-sm text-slate-400">Strict adherence to global data privacy laws. We never train public AI models on your proprietary data.</p>
             </div>
             <div className="flex flex-col items-center">
               <div className="h-16 w-16 rounded-full bg-slate-800 flex items-center justify-center mb-4">
-                <FiShield className="text-[#0E9F9F] text-2xl" />
+                <FiShield className="text-[#2b857a] text-2xl" />
               </div>
               <h3 className="text-lg font-bold mb-2">HIPAA & SOC2 Ready</h3>
               <p className="text-sm text-slate-400">Architecture designed to meet rigorous healthcare and enterprise security compliance standards natively.</p>
             </div>
             <div className="flex flex-col items-center">
               <div className="h-16 w-16 rounded-full bg-slate-800 flex items-center justify-center mb-4">
-                <FiServer className="text-[#0E9F9F] text-2xl" />
+                <FiServer className="text-[#2b857a] text-2xl" />
               </div>
               <h3 className="text-lg font-bold mb-2">Enterprise Infrastructure</h3>
               <p className="text-sm text-slate-400">Scalable cloud-native deployments via AWS and Vercel Edge networks ensuring 99.99% uptime.</p>

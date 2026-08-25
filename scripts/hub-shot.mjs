@@ -1,0 +1,12 @@
+import { chromium } from "playwright";
+import fs from "node:fs";
+fs.mkdirSync("tmp-shots", { recursive: true });
+const b = await chromium.launch();
+const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+const errs = [];
+p.on("pageerror", e => errs.push(e.message));
+await p.goto("http://localhost:3000/services", { waitUntil: "networkidle" });
+await p.waitForTimeout(2500);
+await p.screenshot({ path: "tmp-shots/hub.png" });
+console.log("errors:", errs.length ? errs.slice(0,3) : "none");
+await b.close();

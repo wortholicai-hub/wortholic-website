@@ -63,9 +63,9 @@ const AboutSectionOne: React.FC = () => {
       <div className="relative z-10 mx-auto max-w-7xl">
         {/* Heading and description (left aligned) */}
         <div className="mb-12 flex flex-col justify-items items-center text-center">
-          <h2 className="mb-3 text-2xl lg:text-5xl leading-tight font-bold text-gray-900 sm:text-4xl md:text-5xl xl:mb-5 dark:text-white">
+          <h1 className="mb-3 text-2xl lg:text-5xl leading-tight font-bold text-gray-900 sm:text-4xl md:text-5xl xl:mb-5 dark:text-white">
             About Wortholic
-          </h2>
+          </h1>
           <p className="max-w-2xl text-xl text-center text-gray-600 dark:text-gray-300">
             Discover our journey in providing premium software services and AI
             solutions with a team of 100+ experienced professionals.

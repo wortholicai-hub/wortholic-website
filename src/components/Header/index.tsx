@@ -43,18 +43,12 @@ const Header = () => {
         <div className="flex-shrink-0 py-3">
           <Link href="/" className="block">
             <Image
-              src="/images/logo/Wortholic.png"
+              src="/images/logo/wortholic-mark.svg"
               alt="Wortholic"
-              width={60}
-              height={40}
-              className="w-auto dark:hidden"
-            />
-            <Image
-              src="/images/logo/Wortholic.png"
-              alt="Wortholic"
-              width={60}
-              height={40}
-              className="hidden w-auto dark:block"
+              width={40}
+              height={46}
+              priority
+              className="h-10 w-auto"
             />
           </Link>
         </div>

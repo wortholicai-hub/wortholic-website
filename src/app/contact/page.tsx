@@ -1,4 +1,3 @@
-import Breadcrumb from "@/components/Common/Breadcrumb";
 import Contact from "@/components/Contact";
 
 import { Metadata } from "next";
@@ -13,11 +12,6 @@ export const metadata: Metadata = {
 const ContactPage = () => {
   return (
     <>
-      <Breadcrumb
-        pageName="Contact Us"
-        description="Ready to transform your business with cutting-edge software solutions? Get in touch with our team of 100+ experienced professionals."
-      />
-
       <Contact />
     </>
   );

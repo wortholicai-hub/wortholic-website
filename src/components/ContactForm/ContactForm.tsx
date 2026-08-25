@@ -67,7 +67,7 @@ const ContactForm = () => {
       <div className="mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8 pb-20">
         <div id="contact-form" className="mb-3 flex h-auto flex-col md:flex-row rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.08)] overflow-hidden border border-gray-100 dark:border-gray-800">
           {/* Left Banner Section */}
-          <div className="relative flex w-full flex-col items-center justify-center bg-gradient-to-br from-[#0E9F9F] to-[#086363] p-10 md:w-5/12 text-white overflow-hidden">
+          <div className="relative flex w-full flex-col items-center justify-center bg-[#2b857a] p-10 md:w-5/12 text-white overflow-hidden">
             {/* Background Pattern */}
             <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-white to-transparent"></div>
             
@@ -79,9 +79,9 @@ const ContactForm = () => {
               <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#eefdfa] mb-3">
                 Talk To Us
               </p>
-              <h1 className="mt-2 text-4xl leading-tight font-bold text-white md:text-5xl lg:text-6xl">
+              <h2 className="mt-2 text-4xl leading-tight font-bold text-white md:text-5xl lg:text-6xl">
                 About Your <br /> Project
-              </h1>
+              </h2>
             </div>
           </div>
 
@@ -113,7 +113,7 @@ const ContactForm = () => {
                 {/* Name Input */}
                 <div className="relative group">
                   <div className="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none">
-                    <FiUser className="text-gray-400 group-focus-within:text-[#0E9F9F] transition-colors" />
+                    <FiUser className="text-gray-400 group-focus-within:text-[#2b857a] transition-colors" />
                   </div>
                   <input
                     type="text"
@@ -122,14 +122,14 @@ const ContactForm = () => {
                     onChange={handleInputChange}
                     placeholder="Name*"
                     required
-                    className="w-full rounded-xl border border-gray-200 bg-gray-50/50 p-4 pl-12 text-base text-gray-800 placeholder-gray-400 transition-all focus:border-[#0E9F9F] focus:bg-white focus:ring-2 focus:ring-[#0E9F9F]/20 focus:outline-none dark:border-gray-700 dark:bg-gray-800/50 dark:text-white dark:focus:bg-gray-800"
+                    className="w-full rounded-xl border border-gray-200 bg-gray-50/50 p-4 pl-12 text-base text-gray-800 placeholder-gray-400 transition-all focus:border-[#2b857a] focus:bg-white focus:ring-2 focus:ring-[#2b857a]/20 focus:outline-none dark:border-gray-700 dark:bg-gray-800/50 dark:text-white dark:focus:bg-gray-800"
                   />
                 </div>
 
                 {/* Email Input */}
                 <div className="relative group">
                   <div className="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none">
-                    <FiMail className="text-gray-400 group-focus-within:text-[#0E9F9F] transition-colors" />
+                    <FiMail className="text-gray-400 group-focus-within:text-[#2b857a] transition-colors" />
                   </div>
                   <input
                     type="email"
@@ -138,14 +138,14 @@ const ContactForm = () => {
                     onChange={handleInputChange}
                     placeholder="Email*"
                     required
-                    className="w-full rounded-xl border border-gray-200 bg-gray-50/50 p-4 pl-12 text-base text-gray-800 placeholder-gray-400 transition-all focus:border-[#0E9F9F] focus:bg-white focus:ring-2 focus:ring-[#0E9F9F]/20 focus:outline-none dark:border-gray-700 dark:bg-gray-800/50 dark:text-white dark:focus:bg-gray-800"
+                    className="w-full rounded-xl border border-gray-200 bg-gray-50/50 p-4 pl-12 text-base text-gray-800 placeholder-gray-400 transition-all focus:border-[#2b857a] focus:bg-white focus:ring-2 focus:ring-[#2b857a]/20 focus:outline-none dark:border-gray-700 dark:bg-gray-800/50 dark:text-white dark:focus:bg-gray-800"
                   />
                 </div>
 
                 {/* Phone Input */}
                 <div className="relative group">
                   <div className="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none">
-                    <FiPhone className="text-gray-400 group-focus-within:text-[#0E9F9F] transition-colors" />
+                    <FiPhone className="text-gray-400 group-focus-within:text-[#2b857a] transition-colors" />
                   </div>
                   <input
                     type="tel"
@@ -153,7 +153,7 @@ const ContactForm = () => {
                     value={formData.phone}
                     onChange={handleInputChange}
                     placeholder="Phone"
-                    className="w-full rounded-xl border border-gray-200 bg-gray-50/50 p-4 pl-12 text-base text-gray-800 placeholder-gray-400 transition-all focus:border-[#0E9F9F] focus:bg-white focus:ring-2 focus:ring-[#0E9F9F]/20 focus:outline-none dark:border-gray-700 dark:bg-gray-800/50 dark:text-white dark:focus:bg-gray-800"
+                    className="w-full rounded-xl border border-gray-200 bg-gray-50/50 p-4 pl-12 text-base text-gray-800 placeholder-gray-400 transition-all focus:border-[#2b857a] focus:bg-white focus:ring-2 focus:ring-[#2b857a]/20 focus:outline-none dark:border-gray-700 dark:bg-gray-800/50 dark:text-white dark:focus:bg-gray-800"
                   />
                 </div>
 
@@ -166,7 +166,7 @@ const ContactForm = () => {
                     placeholder="Write something about your project in detail."
                     rows={4}
                     required
-                    className="w-full resize-none rounded-xl border border-gray-200 bg-gray-50/50 p-4 text-base text-gray-800 placeholder-gray-400 transition-all focus:border-[#0E9F9F] focus:bg-white focus:ring-2 focus:ring-[#0E9F9F]/20 focus:outline-none dark:border-gray-700 dark:bg-gray-800/50 dark:text-white dark:focus:bg-gray-800"
+                    className="w-full resize-none rounded-xl border border-gray-200 bg-gray-50/50 p-4 text-base text-gray-800 placeholder-gray-400 transition-all focus:border-[#2b857a] focus:bg-white focus:ring-2 focus:ring-[#2b857a]/20 focus:outline-none dark:border-gray-700 dark:bg-gray-800/50 dark:text-white dark:focus:bg-gray-800"
                   ></textarea>
                 </div>
 
@@ -174,7 +174,7 @@ const ContactForm = () => {
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="mt-6 w-full flex items-center justify-center rounded-xl bg-[#0E9F9F] px-8 py-4 font-semibold text-white shadow-lg shadow-[#0E9F9F]/30 transition-all duration-300 hover:-translate-y-1 hover:bg-[#0c8a8a] hover:shadow-[#0E9F9F]/40 disabled:opacity-70 disabled:cursor-not-allowed disabled:transform-none"
+                  className="mt-6 w-full flex items-center justify-center rounded-xl bg-[#2b857a] px-8 py-4 font-semibold text-white shadow-lg shadow-[#2b857a]/30 transition-all duration-300 hover:-translate-y-1 hover:bg-[#0c8a8a] hover:shadow-[#2b857a]/40 disabled:opacity-70 disabled:cursor-not-allowed disabled:transform-none"
                 >
                   {isLoading ? (
                     <span className="flex items-center gap-2">
@@ -229,7 +229,7 @@ const ContactForm = () => {
               </p>
               <button
                 onClick={() => setShowSuccess(false)}
-                className="flex items-center justify-center rounded-[8px] border-1 border-[#0E9F9F] bg-[#0E9F9F] px-6 py-2 font-medium text-white shadow-md transition duration-300 hover:bg-white hover:text-[#0E9F9F] dark:hover:bg-black"
+                className="flex items-center justify-center rounded-[8px] border-1 border-[#2b857a] bg-[#2b857a] px-6 py-2 font-medium text-white shadow-md transition duration-300 hover:bg-white hover:text-[#2b857a] dark:hover:bg-black"
               >
                 Close
               </button>
