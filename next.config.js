@@ -106,6 +106,23 @@ const nextConfig = {
       },
     ];
   },
+  async redirects() {
+    return [
+      // The internship programme was retired. These URLs are indexed by
+      // Google, so redirect rather than 404. Remove these entries if the
+      // programme ever comes back.
+      {
+        source: "/internships",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        source: "/internships/:slug",
+        destination: "/",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 module.exports = nextConfig;

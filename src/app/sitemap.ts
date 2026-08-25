@@ -1,5 +1,4 @@
 import type { MetadataRoute } from "next";
-import { internships } from "@/data/internships";
 import { siteConfig } from "@/lib/site";
 import { programmaticPages } from "@/data/seo/pages";
 import { validateSeoPage } from "@/lib/seoValidator";
@@ -12,7 +11,6 @@ const staticRoutes = [
   "/hire-developer",
   "/hire-team",
   "/hourly-developer",
-  "/internships",
   "/open-support-ticket",
   "/privacy-policy",
   "/project-based",
@@ -40,14 +38,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: path === "/" ? 1 : 0.7,
   })) satisfies MetadataRoute.Sitemap;
 
-  // Internship Entries
-  const internshipEntries = internships.map((internship) => ({
-    url: `${siteConfig.url}/internships/${internship.slug}`,
-    lastModified: now,
-    changeFrequency: "monthly" as const,
-    priority: 0.75,
-  })) satisfies MetadataRoute.Sitemap;
-
   // Programmatic SEO Entries
   const programmaticEntries = programmaticPages
     // Filter out pages that have a noindex reason or fail validation
@@ -70,5 +60,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       };
     }) satisfies MetadataRoute.Sitemap;
 
-  return [...staticEntries, ...internshipEntries, ...programmaticEntries];
+  return [...staticEntries, ...programmaticEntries];
 }
