@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: pageData.meta_title,
     description: pageData.meta_description,
     alternates: {
-      canonical: pageData.canonical_target || undefined,
+      canonical: pageData.canonical_target || `/services/${pageData.slug}`,
     },
     robots: {
       index: !pageData.noindex_reason_if_any,
