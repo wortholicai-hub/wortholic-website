@@ -43,14 +43,14 @@ const Hero = () => {
   return (
     <section
       id="home"
-      className="relative z-10 flex items-center overflow-hidden bg-white mt-10 pt-[80px] pb-2 md:pt-[90px] xl:pt-[100px] 2xl:pt-[110px] dark:bg-black"
+      className="relative z-10 flex items-center overflow-hidden bg-white mt-10 pt-[80px] pb-10 md:pt-[90px] md:pb-12 xl:pt-[100px] 2xl:pt-[110px] dark:bg-black"
     >
       {/* Background image */}
       <div
         className="absolute inset-0 bg-contain bg-no-repeat"
         style={{
-          backgroundImage: "url('/images/logo/Wortholic.png')",
-          opacity: 0.14,
+          backgroundImage: "url('/images/logo/wortholic-mark.svg')",
+          opacity: 0.07,
           width: "660px",
           height: "550px",
           top: "20px",
@@ -61,10 +61,9 @@ const Hero = () => {
 
       <div className="relative z-10 mx-auto flex h-full w-full max-w-[1500px] items-center px-4 sm:px-6 lg:px-8">
         <div className="mx-auto w-full max-w-full text-center">
-          {/* Heading */}
           <h1 className="mb-3 text-2xl lg:text-5xl leading-tight font-bold text-gray-900 sm:text-4xl md:text-5xl xl:mb-5 dark:text-white">
-            <span className="text-[#0E9F9F]">AI-Powered Automation &</span>{" "}
-            Business<span className="block">Software Solutions</span>
+            <span className="text-[#0E9F9F]">We Deploy Production Software & AI.</span>{" "}
+            <span className="block">The kind that actually works.</span>
           </h1>
 
           {/* Logos + Paragraph + Buttons */}
@@ -99,22 +98,14 @@ const Hero = () => {
               {/* For mobile view only */}
               <div className="w-full flex flex-items items-center text-center block md:hidden">
                 <p className="mb-4 text-[12px] text-gray-700 xl:mb-6 dark:text-gray-300">
-                  At Wortholic, we build smart and secure AI-powered solutions
-                  from web & mobile apps to business automation, CRM
-                  integrations, and custom AI products. Our mission is simple:
-                  help businesses work faster, smarter, and scale with
-                  confidence.
+                  No flashy demos. No six-month pilots. We identify the repetitive workflows costing you time and money, then build the custom applications and AI agents that eliminate them.
                 </p>
               </div>
 
               {/* For Desktop/tablet view only */}
-              <div className="w-[620px] flex flex-items items-center text-center hidden md:block">
+              <div className="w-[620px] flex flex-items items-center text-center hidden md:block mx-auto">
                 <p className="mb-4 text-[15px] text-gray-700 xl:mb-6 dark:text-gray-300">
-                  At Wortholic, we build smart and secure AI-powered solutions
-                  from <br /> web & mobile apps to business automation, CRM
-                  integrations, and custom AI products. <br /> Our mission is
-                  simple: help businesses work faster, smarter, and scale with
-                  confidence.
+                  No flashy demos. No six-month pilots. We identify the repetitive workflows <br/> costing you time and money, then build the custom applications <br/> and AI agents that eliminate them.
                 </p>
               </div>
 

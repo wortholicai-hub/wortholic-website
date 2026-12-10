@@ -1,6 +1,13 @@
 /** @type {import('next').NextConfig} */
 const isDevelopment = process.env.NODE_ENV !== "production";
 
+// Script origins required by Vercel Analytics / Speed Insights and GA4.
+const analyticsHosts = [
+  "https://va.vercel-scripts.com",
+  "https://www.googletagmanager.com",
+  "https://www.google-analytics.com",
+];
+
 const securityHeaders = [
   {
     key: "X-DNS-Prefetch-Control",
@@ -30,7 +37,9 @@ const securityHeaders = [
     key: "Content-Security-Policy",
     value: [
       "default-src 'self'",
-      `script-src 'self' 'unsafe-inline'${isDevelopment ? " 'unsafe-eval'" : ""}`,
+      // Analytics hosts are allowlisted explicitly rather than opening this up
+      // to a blanket https:, so the policy stays tight.
+      `script-src 'self' 'unsafe-inline' ${analyticsHosts.join(" ")}${isDevelopment ? " 'unsafe-eval'" : ""}`,
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob: https:",
       "font-src 'self' data:",
@@ -94,6 +103,23 @@ const nextConfig = {
       {
         source: "/(.*)",
         headers: securityHeaders,
+      },
+    ];
+  },
+  async redirects() {
+    return [
+      // The internship programme was retired. These URLs are indexed by
+      // Google, so redirect rather than 404. Remove these entries if the
+      // programme ever comes back.
+      {
+        source: "/internships",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        source: "/internships/:slug",
+        destination: "/",
+        permanent: true,
       },
     ];
   },

@@ -26,9 +26,9 @@ const ServiceForm = ({ serviceType, title, description }: ServiceFormProps) => {
               className="shadow-three mb-12 rounded-xl border border-gray-300 bg-white/90 px-8 py-11 sm:p-[55px] lg:mb-5 lg:px-8 xl:p-[55px] dark:border-gray-700 dark:bg-transparent dark:backdrop-blur-md"
               data-wow-delay=".15s"
             >
-              <h1 className="mb-3 text-3xl font-bold text-black sm:text-4xl lg:text-3xl xl:text-4xl dark:text-white">
+              <h2 className="mb-3 text-3xl font-bold text-black sm:text-4xl lg:text-3xl xl:text-4xl dark:text-white">
                 {title}
-              </h1>
+              </h2>
               <p className="text-body-color mb-12 text-base font-medium">
                 {description}
               </p>

@@ -4,7 +4,8 @@ import AboutSectionOne from "@/components/About/AboutSectionOne";
 import AboutSectionSeven from "@/components/About/AboutSectionSeven";
 import AboutSectionSix from "@/components/About/AboutSectionSix";
 import AboutSectionThree from "@/components/About/AboutSectionThree";
-import Breadcrumb from "@/components/Common/Breadcrumb";
+import DeliveryModel from "@/components/About/DeliveryModel";
+import ProgrammaticLinkingBlock from "@/components/SEO/ProgrammaticLinkingBlock";
 
 import { Metadata } from "next";
 
@@ -17,13 +18,14 @@ export const metadata: Metadata = {
 const AboutPage = () => {
   return (
     <>
-      <Breadcrumb pageName="" description="" />
       <AboutSectionOne />
       <AboutSectionThree />
       <AboutSectionFour />
       <AboutSectionFive />
       <AboutSectionSix />
       <AboutSectionSeven />
+      <DeliveryModel />
+      <ProgrammaticLinkingBlock />
     </>
   );
 };

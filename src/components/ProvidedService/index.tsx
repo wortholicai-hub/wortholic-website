@@ -17,7 +17,7 @@ const services: Service[] = [
     id: 1,
     title: "Web & Mobile Apps Development",
     content:
-      "Our Web and Mobile App Development services are designed to empower businesses with custom, scalable, and intelligent solutions tailored to their unique needs. We build web and mobile applications that streamline processes, enhance user engagement, and boost overall operational efficiency. By leveraging modern technologies, responsive designs, robust security measures, and AI-driven features, our solutions deliver seamless performance across devices and platforms. From e-commerce portals and enterprise dashboards to SaaS platforms and interactive apps, we ensure each solution is optimized for speed, usability, and scalability. AI integration enables smarter analytics, personalized experiences, and automated workflows, helping businesses make informed decisions and stay ahead of the competition. With our expertise, organizations gain innovative digital tools that drive growth, improve collaboration, and maintain a strong competitive edge in today’s fast-paced digital world, ensuring long-term adaptability and success.",
+      "We don't just build apps; we build production-ready systems. We replace sprawling spreadsheets and disjointed portals with clean, unified web and mobile interfaces. Built on high-performance React and Next.js architecture. Built for scale, not for show.",
     color: "bg-[#EAF3FF]",
     icon: (
       <svg
@@ -44,7 +44,7 @@ const services: Service[] = [
     id: 2,
     title: "AI Products Development",
     content:
-      "Our AI Products Development services are crafted to help businesses leverage artificial intelligence to create intelligent, efficient, and scalable solutions tailored to their specific needs. We develop AI-driven products that automate workflows, enhance decision-making, and deliver personalized experiences for users. By integrating advanced machine learning, natural language processing, computer vision, and predictive analytics, our solutions provide powerful insights and actionable results across industries. From smart chatbots, recommendation engines, and virtual assistants to predictive analytics platforms, fraud detection systems, and intelligent automation tools, we ensure each product is designed for performance, scalability, and reliability. Our AI solutions empower businesses to optimize operations, improve customer engagement, and gain a competitive advantage in today’s rapidly evolving digital landscape. With our expertise, organizations acquire innovative AI products that drive growth, enable smarter strategies, and ensure long-term adaptability and success.",
+      "Boring AI that works. No flashy demos. No six-month pilots. We identify the repetitive workflows costing you time and money, then deploy agentic AI that handles them. Production-ready AI platforms that pay for themselves in weeks, not years.",
     color: "bg-[#EAF3FF]",
     icon: (
       <svg
@@ -67,7 +67,7 @@ const services: Service[] = [
     id: 3,
     title: "AI / ML Development",
     content:
-      "Our AI/ML Development services are designed to help businesses harness the power of artificial intelligence and machine learning to drive innovation and growth. We build custom AI and ML solutions tailored to your specific needs, including predictive analytics, recommendation systems, natural language processing, computer vision, and intelligent automation. By leveraging advanced algorithms and data-driven insights, our solutions enable smarter decision-making, optimize operations, and enhance customer experiences. Scalable and adaptable, these AI/ML platforms evolve with your business, providing actionable insights, automating complex processes, and maintaining a competitive edge. With our expertise, organizations can transform raw data into strategic assets, achieve operational excellence, and unlock long-term value while staying ahead in a rapidly changing technological landscape.",
+      "We turn raw data into strategic assets. Custom machine learning pipelines, predictive analytics, and natural language processing that automate complex decisions. We deploy real algorithms into your production environment, cutting operational bottlenecks by 40% or more.",
     color: "bg-[#EAF3FF]",
     icon: (
       <svg
@@ -92,7 +92,7 @@ const services: Service[] = [
     id: 4,
     title: "Business Automation",
     content:
-      "Our Business Automation services are designed to help companies streamline operations, reduce manual effort, and improve overall efficiency. We create automated solutions that optimize workflows, enhance collaboration, and minimize errors across departments. By leveraging AI, RPA (Robotic Process Automation), and smart workflow tools, businesses can achieve faster processes and data-driven decision-making. From automated invoicing, inventory management, and CRM workflows to employee onboarding systems, report generation, and customer support automation, we ensure each solution is reliable, scalable, and tailored to your business needs. Our automation services empower organizations to save time, reduce costs, improve productivity, and maintain a competitive edge in today’s fast-paced digital landscape, ensuring long-term growth and operational excellence.",
+      "We eliminate entire categories of manual work. From automated invoicing and pipeline velocity tracking to intelligent data routing. If your team is doing it manually every day, we build the automated script that does it instantly. Zero errors. Maximum uptime.",
     color: "bg-[#EAF3FF]",
     icon: (
       <svg
@@ -113,7 +113,7 @@ const services: Service[] = [
     id: 5,
     title: "AI Educators Developement",
     content:
-      "Our AI Educators Development services are designed to help institutions and training organizations build intelligent, interactive, and personalized learning solutions. We develop AI-powered educational tools that enhance teaching effectiveness, improve learner engagement, and provide data-driven insights for better outcomes. By leveraging machine learning, natural language processing, and adaptive learning technologies, our solutions deliver customized learning experiences that evolve with each student. From virtual tutors, intelligent content recommendation systems, and automated grading tools to AI-driven curriculum planners and interactive learning platforms, we ensure each solution is scalable, reliable, and aligned with educational goals. Our AI educators empower organizations to enhance knowledge delivery, streamline administrative tasks, and provide a more engaging, effective learning experience, ensuring long-term impact and continuous improvement in education.",
+      "Smarter learning, automated administration. We build interactive training portals, intelligent content recommendation engines, and automated grading systems. Free up your educators to focus on teaching, while AI handles the logistics and analytics.",
     color: "bg-[#EAF3FF]",
     icon: (
       <svg
@@ -134,7 +134,7 @@ const services: Service[] = [
     id: 6,
     title: "AI CRM Development",
     content:
-      "We build AI-powered CRM solutions that help businesses manage customer relationships smarter, automate sales processes, and enhance client retention. Unlike traditional CRMs, our platforms leverage artificial intelligence to provide predictive lead scoring, intelligent customer insights, automated follow-ups, and personalized engagement. By integrating machine learning, natural language processing, and smart analytics, our AI CRM turns data into actionable insights, enabling businesses to make informed decisions and improve operational efficiency. From AI-driven sales forecasting, chatbot-assisted support, and automated reporting to personalized marketing recommendations, our solutions are flexible, scalable, and designed around your unique workflows. Trusted by clients globally, our AI CRMs empower organizations to enhance customer experience, boost productivity, and drive measurable growth, ensuring long-term success in today’s competitive market.",
+      "Your CRM shouldn't just store data; it should close deals. Predictive lead scoring, automated follow-ups, and intelligent customer insights. We turn passive databases into proactive sales engines that dramatically accelerate pipeline velocity.",
     color: "bg-[#EAF3FF]",
     icon: (
       <svg
@@ -160,13 +160,10 @@ export default function Services() {
   return (
     <section className="mx-auto max-w-7xl px-4 py-12">
       <h2 className="mb-3 text-center text-2xl font-semibold text-gray-900 dark:text-white">
-        Services <span className="font-bold">That We Provide</span>
+        The Solutions <span className="font-bold">We Deploy</span>
       </h2>
       <p className="mx-auto mb-10 max-w-2xl text-center text-gray-600 dark:text-gray-300">
-        We deliver intelligent, scalable, and future-ready software solutions
-        designed to accelerate growth and streamline operations. From custom
-        apps to enterprise platforms, every project is powered by AI innovation
-        and expert craftsmanship.
+        We deploy technical systems that eliminate chaos and drive revenue. From unified enterprise portals to production-ready AI pipelines, we build the infrastructure that helps ambitious companies scale without bloating their headcount.
       </p>
 
       {/* Responsive Layout */}

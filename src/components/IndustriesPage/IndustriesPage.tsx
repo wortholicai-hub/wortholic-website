@@ -9,9 +9,9 @@ const IndustriesPage = () => {
       <section className="px-4 py-8 sm:px-6 lg:px-8">
         <div className="mx-auto w-full max-w-[1500px] text-center">
           {/* Heading */}
-          <h1 className="mb-3 text-2xl lg:text-5xl leading-tight font-bold text-gray-900 sm:text-4xl md:text-5xl xl:mb-5 dark:text-white">
+          <h2 className="mb-3 text-2xl lg:text-5xl leading-tight font-bold text-gray-900 sm:text-4xl md:text-5xl xl:mb-5 dark:text-white">
             Industries We Serve
-          </h1>
+          </h2>
 
           {/* Subtitle */}
           <p className="mx-auto mb-8 max-w-[800px] text-base leading-relaxed text-gray-600 sm:text-lg md:mb-10 md:text-xl dark:text-gray-300">

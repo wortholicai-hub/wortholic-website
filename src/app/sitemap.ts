@@ -1,5 +1,4 @@
 import type { MetadataRoute } from "next";
-import { internships } from "@/data/internships";
 import { siteConfig } from "@/lib/site";
 import { programmaticPages } from "@/data/seo/pages";
 import { validateSeoPage } from "@/lib/seoValidator";
@@ -12,12 +11,16 @@ const staticRoutes = [
   "/hire-developer",
   "/hire-team",
   "/hourly-developer",
-  "/internships",
   "/open-support-ticket",
   "/privacy-policy",
   "/project-based",
   "/refund-policy",
   "/contact",
+  // Section hubs — the parent of every programmatic page
+  "/services",
+  "/industries",
+  "/tools",
+  "/use-cases",
   "/support-help",
   "/terms",
   "/terms-of-use",
@@ -33,14 +36,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: now,
     changeFrequency: path === "/" ? "weekly" : "monthly" as const,
     priority: path === "/" ? 1 : 0.7,
-  })) satisfies MetadataRoute.Sitemap;
-
-  // Internship Entries
-  const internshipEntries = internships.map((internship) => ({
-    url: `${siteConfig.url}/internships/${internship.slug}`,
-    lastModified: now,
-    changeFrequency: "monthly" as const,
-    priority: 0.75,
   })) satisfies MetadataRoute.Sitemap;
 
   // Programmatic SEO Entries
@@ -65,5 +60,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       };
     }) satisfies MetadataRoute.Sitemap;
 
-  return [...staticEntries, ...internshipEntries, ...programmaticEntries];
+  return [...staticEntries, ...programmaticEntries];
 }

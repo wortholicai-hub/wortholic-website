@@ -176,7 +176,7 @@ const FeaturedWork = ({
 
               <div className="mt-auto grid border-t border-[#0f4043]/12 pt-6 dark:border-white/10 sm:items-center">
                   <Link
-                    href="/support"
+                    href="/contact"
                     className="inline-flex items-center gap-2 justify-self-start rounded-[8px] border border-[#0E9F9F] bg-[#0E9F9F] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#0f4043] hover:border-[#0f4043]"
                   >
                     Start a project

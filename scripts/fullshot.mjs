@@ -1,0 +1,10 @@
+import { chromium } from "playwright";
+import fs from "node:fs";
+fs.mkdirSync("tmp-shots", { recursive: true });
+const b = await chromium.launch();
+const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+await p.goto("http://localhost:3000/", { waitUntil: "networkidle" });
+await p.waitForTimeout(3000);
+await p.screenshot({ path: "tmp-shots/home-top.png" });
+await b.close();
+console.log("ok");

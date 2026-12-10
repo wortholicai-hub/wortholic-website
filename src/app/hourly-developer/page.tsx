@@ -12,12 +12,12 @@ export const metadata: Metadata = {
 export default function HourlyDeveloper() {
   return (
     <>
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#0E9F9F] to-[#086363] py-20 md:py-24">
+      <section className="relative overflow-hidden bg-[#f7faf9] border-b border-[#e2eceb] py-20 md:py-24">
         <div className="mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-white mb-6">
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-[#101828] mb-6">
             Hire Hourly Software Developers
           </h1>
-          <p className="text-xl text-[#b9d8d4] max-w-3xl mx-auto leading-relaxed">
+          <p className="text-xl text-[#5b6b6b] max-w-3xl mx-auto leading-relaxed">
             Flexible, on-demand engineering talent. Hire senior developers by the hour to tackle your backlog without long-term commitments.
           </p>
         </div>
@@ -45,21 +45,21 @@ export default function HourlyDeveloper() {
               </p>
               <ul className="space-y-4 text-slate-700">
                 <li className="flex items-start gap-3">
-                  <div className="mt-1 text-[#0E9F9F]"><svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+                  <div className="mt-1 text-[#2b857a]"><svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
                   <span><strong>Zero Commitment:</strong> Pay only for the hours you need. No retainers, no severance.</span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <div className="mt-1 text-[#0E9F9F]"><svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+                  <div className="mt-1 text-[#2b857a]"><svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
                   <span><strong>Senior Expertise:</strong> Access elite architects for specific problems that your junior team cannot solve.</span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <div className="mt-1 text-[#0E9F9F]"><svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+                  <div className="mt-1 text-[#2b857a]"><svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
                   <span><strong>Transparent Billing:</strong> Detailed timesheets and progress reports for every hour billed.</span>
                 </li>
               </ul>
             </div>
             <div className="rounded-[2rem] border border-[#d8ecec] bg-[linear-gradient(135deg,#f5fbfb_0%,#ffffff_55%,#eef8f8_100%)] p-8 shadow-[0_24px_80px_rgba(8,42,42,0.08)]">
-              <h3 className="text-xl font-bold text-[#0E9F9F] mb-4">Perfect For:</h3>
+              <h3 className="text-xl font-bold text-[#2b857a] mb-4">Perfect For:</h3>
               <div className="space-y-3">
                 <div className="p-3 bg-white rounded-lg shadow-sm border border-gray-100 font-medium text-slate-700">Clearing backlog tickets</div>
                 <div className="p-3 bg-white rounded-lg shadow-sm border border-gray-100 font-medium text-slate-700">Codebase refactoring</div>
