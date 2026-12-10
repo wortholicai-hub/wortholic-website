@@ -153,6 +153,11 @@ export default function RootLayout({
       <head>
         <link rel="dns-prefetch" href="https://cdn.sanity.io" />
         <meta name="cf-2fa-verify" content="ca1f0382d7cba52" />
+        {/* ChatGPT business profile verification */}
+        <meta
+          name="business-profile-verification"
+          content="N1amK3bEG10aP3eZEpElmo5rUKqAEy2DmCKgj6PZMkQ"
+        />
         <JsonLd data={organizationSchema} />
       </head>
 
